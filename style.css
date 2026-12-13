@@ -1,0 +1,153 @@
+@font-face{font-family:Pixel;src:url(assets/Galmuri11.woff2);font-display:swap}
+@font-face{font-family:Pixel;src:url(assets/Galmuri11-Bold.woff2);font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:#08121c;color:#fff6dd;font-family:Pixel,sans-serif;overflow-x:hidden}
+button,input{cursor:pointer;color:inherit;font:inherit;touch-action:manipulation}
+button{border:0;padding:0;background:none;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible{outline:3px solid #ffe492;outline-offset:2px}
+h1{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;margin:0}
+#studio{position:relative;width:min(100vw,177.7778svh);aspect-ratio:16/9;isolation:isolate;container-type:inline-size}
+#room,#scenery,#start,#player,.scan{position:absolute;inset:0;width:100%;height:100%}
+#scenery,#wood{display:block;pointer-events:none;image-rendering:pixelated}
+#wood{display:none}
+#monitor{position:absolute;left:23.83%;top:12%;width:43%;height:41.43%;border-radius:2.5% / 4.5%;overflow:hidden;container-type:inline-size;background:#08091c}
+/* Analogue TV test pattern with a soft glass reflection and scan lines. */
+#start{
+  display:grid;place-items:center;isolation:isolate;
+  background:
+    linear-gradient(90deg,#192e48 0 18%,#e9e2ce 18% 36%,#3e2754 36% 54%,#1b1823 54% 73%,#0e0c17 73% 78%,#24202b 78% 83%,#35313b 83% 88%,#18151f 88%) bottom / 100% 20% no-repeat,
+    linear-gradient(90deg,#414b9e 0 14.28%,#201e2a 14.28% 28.57%,#ad568a 28.57% 42.85%,#211f29 42.85% 57.14%,#65bebe 57.14% 71.42%,#201e2b 71.42% 85.71%,#d1caba 85.71%) left 80% / 100% 10% no-repeat,
+    linear-gradient(90deg,#d6d5c9 0 14.28%,#e1bf52 14.28% 28.57%,#5ccdc9 28.57% 42.85%,#61ba7c 42.85% 57.14%,#c564a2 57.14% 71.42%,#d25652 71.42% 85.71%,#4a58aa 85.71%);
+}
+#start::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,#fff5ce2e,transparent 36%),radial-gradient(ellipse at center,transparent 45%,#120c2638 90%,#100e1c99);
+  box-shadow:inset 0 0 2cqw .5cqw #100f1c9c
+}
+.signal{
+  position:relative;padding:1.15cqw 3.3cqw 1.4cqw;
+  color:#f8f4e6;background:#12131dee;box-shadow:0 .35cqw .7cqw #1b182641;
+  font-size:4.3cqw;line-height:1.3;letter-spacing:.22cqw;
+  text-shadow:-.15cqw 0 #dc6773,.15cqw 0 #70efe5
+}
+.scan{
+  pointer-events:none;
+  background:repeating-linear-gradient(#0c081e33 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,#e7474712 0 1px,#60fb8112 1px 2px,#5b68ef14 2px 3px);
+  box-shadow:inset 0 0 3cqw #0c092894
+}
+#monitor.live .scan{opacity:.25}
+#monitor.boot #player,#monitor.boot #start{animation:boot .33s ease-out}
+@keyframes boot{0%{transform:scale(.05,.01);filter:brightness(6)}40%{transform:scale(1,.015);filter:brightness(4)}100%{transform:scale(1)}}
+/* Each tape uses a single continuous silhouette. Its CSS box is the labelled spine. */
+#desk{position:absolute;inset:0;pointer-events:none}
+#stack{
+  position:absolute;left:11%;bottom:10.8%;width:19.4%;aspect-ratio:6;
+  container-type:size;pointer-events:auto;isolation:isolate
+}
+#stack::before{
+  content:"";position:absolute;inset:20% -6% -16% -5%;background:#33101cb0;
+  clip-path:polygon(0 14%,87% 0,100% 78%,92% 95%,19% 100%,4% 78%)
+}
+.pack{
+  --lift:0%;position:absolute;inset:0;width:100%;height:100%;
+  transform:translate(var(--shift),calc(var(--level) * -95% + var(--lift))) rotate(var(--tilt));
+  transition:transform .21s ease-out
+}
+.pack:nth-child(1){--shift:-3%;--tilt:-1.7deg;z-index:3}
+.pack:nth-child(2){--shift:2%;--tilt:1.2deg;z-index:2}
+.pack:nth-child(3){--shift:-1%;--tilt:-.6deg;z-index:1}
+.pack.absent,.moving{visibility:hidden;pointer-events:none}
+.cartridge{
+  --plastic:#374156;--top:#58657b;--rim:#8891a4;--dark:#1d2132;
+  display:grid;place-items:center;position:relative;width:100%;height:100%;container-type:size;
+  transition:transform .14s ease-out
+}
+.cartridge[data-game=island]{--plastic:#693e35;--top:#815448;--rim:#b37b5e;--dark:#341d25}
+.cartridge[data-game=triaeon]{--plastic:#375045;--top:#53675c;--rim:#899681;--dark:#16282a}
+.cartridge .shell{
+  position:absolute;bottom:0;right:0;width:106%;height:230%;
+  filter:drop-shadow(0 2px 0 #190e1880)
+}
+.label{
+  position:relative;display:grid;place-items:center;color:#342025;white-space:nowrap;
+  font-size:6.05cqw;line-height:1;font-weight:700;width:80%;height:64%;padding-bottom:1%
+}
+@media(hover:hover){
+ #stack:not(.busy) .pack:has(~ .pack:not(.absent):hover){--lift:-25%}
+ #stack:not(.busy) .pack:enabled:hover .cartridge{transform:translate(-3%,-12%);filter:brightness(1.12)}
+ #eject:hover::after{background:#ffd58a3d}
+}
+#slot{
+  position:absolute;left:51.2%;top:82.25%;width:15.45%;height:4.55%;
+  overflow:hidden;perspective:12cqw;background:#0b0911
+}
+.door{
+  display:block;position:absolute;inset:4% 1% 7%;transform-origin:top;
+  background:#352b30;border-top:2px solid #685255;border-bottom:3px solid #18141d;
+  box-shadow:inset 0 -3px #241c25
+}
+.door::before{
+  content:"";position:absolute;inset:40% 13% auto;height:9%;
+  background:#19151c;box-shadow:0 2px #514044
+}
+#eject{position:absolute;left:50%;width:21%;top:80%;height:9%}
+#eject::after{content:"";position:absolute;inset:32% 3.6% 32% 85%;border-radius:15%}
+#eject:active::after{background:#18081752}
+.flight{position:fixed;z-index:10;pointer-events:none;transform-origin:center;aspect-ratio:6}
+.flight .shell{filter:none}
+.pack:disabled{cursor:default}
+#player{background:#090d19;display:grid;grid-template-rows:1fr 12%}
+#monitor.live .scan{display:none}
+#info,#screen{grid-area:1/1;min-height:0;min-width:0}
+#info{padding:0 7%;display:grid;align-content:center;gap:1.1cqw;background:#0e1930;color:#fff5d7}
+#screen iframe{display:block;width:100%;height:100%;border:0}
+#tech{font-size:2.6cqw;color:#a7c5e4}
+h2,p{margin:0}h2{color:#ffcf68;font-size:4.6cqw}
+p{font-size:2.9cqw;line-height:1.65;word-break:keep-all;margin-top:1cqw}
+#controls{display:flex;align-items:stretch;justify-content:space-around;font-size:2.4cqw;color:#ffebcb}
+#controls>*{display:grid;place-items:center;padding:0 1cqw;color:inherit;text-decoration:none}
+#controls>*:hover,#details{color:#ffcc62}
+#releases{
+  grid-area:1/1;position:relative;min-height:0;display:grid;align-content:center;
+  padding:0 6%;background:#0e1930;color:#fff5d7;font-size:3cqw;line-height:1.5
+}
+#releases h2{font-size:4.1cqw;margin-bottom:1.8cqw}
+#releases dl,#releases dd{margin:0}
+#releases dl>div{
+  display:grid;grid-template-columns:36% 1fr;align-items:center;
+  padding:1.7cqw 0;border-top:1px solid #394b68
+}
+#releases dt{position:relative;padding-left:3.4cqw;font-weight:700}
+#releases [aria-current=true] dt,#release-toggle[aria-expanded=true]{color:#ffcf68}
+#releases [aria-current=true] dt::before{
+  content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);
+  border:1.2cqw solid transparent;border-left:1.8cqw solid currentColor
+}
+#releases dd{color:#c5d8ed}
+#releases a{display:inline-block;color:#83e5c1;text-underline-offset:.5cqw}
+#releases a:hover,#releases a:focus-visible{color:#fff5d7}
+@media(max-aspect-ratio: 3/2) and (min-aspect-ratio: 11/10){
+ #studio{width:108vw;margin-left:-8vw}
+}
+@media(max-aspect-ratio: 11/10){
+ body{background:#11182d}
+ #studio{width:100%;max-width:58svh;aspect-ratio:auto;margin:auto}
+ #room{position:relative;width:100%;aspect-ratio:1.03;overflow:hidden;container-type:inline-size}
+ #scenery{inset:0 auto auto -34%;width:185%;height:100%}
+ #monitor{left:10.09%;width:79.55%}
+ #slot{left:60.72%;width:28.58%}
+ #eject{left:58.5%;width:39%}
+ #desk{
+   position:relative;inset:auto;margin-top:-1px;width:100%;aspect-ratio:1.6;
+ }
+ #wood{display:block;width:100%;height:100%}
+ #stack{width:70%;left:18%;bottom:15%}
+ .signal{font-size:5cqw}
+ #controls{font-size:3.4cqw}
+ #player{grid-template-rows:1fr 17%}
+ #releases{font-size:3.45cqw;padding:0 4%}
+ #releases dl>div{padding:1.3cqw 0}
+ #tech{font-size:3.3cqw}h2{font-size:5cqw}p{font-size:3.55cqw;line-height:1.4}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

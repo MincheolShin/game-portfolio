@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#091621">
+  <title>감자의 게임방</title>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script defer src="room.js?v=9"></script>
+  <script defer src="studio.js?v=3"></script>
+</head>
+<body>
+  <main id="studio">
+    <h1>감자의 게임방</h1>
+    <div id="room">
+      <canvas id="scenery" width="384" height="216" role="img" aria-label="게임방의 모니터와 책상 위 조이스틱, 게임패드, 비디오 플레이어"></canvas>
+      <section id="monitor" aria-label="게임 모니터">
+        <div id="start">
+          <div class="signal">신호 없음</div>
+        </div>
+        <div id="player" hidden>
+          <div id="screen"></div>
+          <div id="info" aria-live="polite">
+            <h2></h2>
+            <span id="tech"></span>
+            <p></p>
+          </div>
+          <section id="releases" aria-labelledby="release-title" hidden>
+            <h2 id="release-title">출시 정보</h2>
+            <dl>
+              <div data-game="triaeon">
+                <dt>Triaeon</dt>
+                <dd><a href="https://onestore.co.kr/v2/ko-kr/app/0001014196" target="_blank" rel="noopener">원스토어 출시 ↗</a><br>Google Play 테스트 중</dd>
+              </div>
+              <div data-game="island">
+                <dt>Night Flak</dt>
+                <dd>Steam · STOVE 출시 준비 중</dd>
+              </div>
+              <div data-game="fighter">
+                <dt>전투기 키우기</dt>
+                <dd>개발 중</dd>
+              </div>
+            </dl>
+          </section>
+          <div id="controls">
+            <button id="details" aria-controls="info">바로 재생</button>
+            <a id="watch" target="_blank" rel="noopener">YouTube에서 보기 ↗</a>
+            <button id="release-toggle" aria-controls="releases" aria-expanded="false">출시 정보</button>
+          </div>
+        </div>
+        <div class="scan"></div>
+      </section>
+      <div id="slot" aria-hidden="true"><span class="door"></span></div>
+      <button id="eject" hidden aria-label="게임팩 꺼내기" title="게임팩 꺼내기"></button>
+    </div>
+    <div id="desk">
+      <canvas id="wood" width="74" height="58" aria-hidden="true"></canvas>
+      <nav id="stack" aria-label="책상 위 게임팩"></nav>
+    </div>
+  </main>
+  <template id="pack">
+    <button class="pack">
+      <span class="cartridge" aria-hidden="true">
+        <svg class="shell" viewBox="-18 -65 318 115" preserveAspectRatio="none">
+          <!-- The spine and both visible faces share the same outline. -->
+          <path fill="#160f1b" d="M-18 -60L-14 -65H270L275 -61L300 0V46L296 50H3L-1 47L-18 -13Z"/>
+          <path fill="var(--dark)" d="M-15 -54L2 1V45L-15 -13Z"/>
+          <path fill="var(--top)" d="M-15 -60L-12 -62H269L272 -59L296 0H3Z"/>
+          <path fill="var(--rim)" d="M-14 -60H270L271 -57H-10L6 -2H3Z"/>
+          <path fill="var(--plastic)" d="M-10 -54H273L274 -51H-9ZM2 -8H292L294 -3H3Z"/>
+          <g transform="matrix(1 0 .135 .38 3 -50)">
+            <path fill="var(--dark)" d="M20 0H241V108H20Z"/>
+            <path fill="#161321" d="M23 5H238V101H23Z"/>
+            <g fill="#45393b" stroke="#090914" stroke-width="4">
+              <circle cx="74" cy="54" r="44"/><circle cx="187" cy="54" r="41"/>
+            </g>
+            <g fill="#e0cfa8" stroke="#89766e" stroke-width="3">
+              <circle cx="74" cy="54" r="25"/><circle cx="187" cy="54" r="25"/>
+            </g>
+            <path fill="#393242" d="M61 44H87V64H61ZM174 44H200V64H174Z"/>
+            <path fill="var(--top)" d="M108 0H153V108H108Z"/>
+            <path fill="#ffe6c2" opacity=".2" d="M38 5H62L30 100H23V53ZM195 5H214L182 100H162Z"/>
+            <path stroke="var(--plastic)" stroke-width="3" d="M1 18H14M1 33H14M1 48H14M1 63H14M1 78H14M247 18H260M247 33H260M247 48H260M247 63H260M247 78H260"/>
+          </g>
+          <path fill="var(--plastic)" d="M3 2H295L297 5V44L294 47H6L3 44Z"/>
+          <path fill="var(--rim)" d="M3 2H295L297 5H7V42H3Z"/>
+          <path fill="var(--dark)" d="M6 42H292V5H297V44L294 47H6Z"/>
+          <path fill="#17121d" d="M25 6H275V43H25Z"/>
+          <path fill="#ecd6ae" d="M28 8H272V40H28Z"/>
+          <path fill="#fcebc5" d="M28 8H272V11H28Z"/>
+          <path fill="#c49d76" d="M28 37H272V40H28Z"/>
+          <path stroke="var(--dark)" stroke-width="3" d="M11 13V36M16 13V36M21 13V36M279 13V36M284 13V36M289 13V36"/>
+          <path stroke="var(--rim)" stroke-width="1.5" d="M13 13V36M18 13V36M23 13V36M281 13V36M286 13V36M291 13V36"/>
+        </svg>
+        <span class="label"></span>
+      </span>
+    </button>
+  </template>
+</body>
+</html>
