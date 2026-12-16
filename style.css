@@ -110,9 +110,9 @@ p{font-size:2.9cqw;line-height:1.65;word-break:keep-all;margin-top:1cqw}
 #controls>*:hover,#details{color:#ffcc62}
 #releases{
   grid-area:1/1;position:relative;min-height:0;display:grid;align-content:center;
-  padding:0 6%;background:#0e1930;color:#fff5d7;font-size:3cqw;line-height:1.5
+  padding:0 6%;background:#0e1930;color:#fff5d7;font-size:3cqw;line-height:1.35
 }
-#releases h2{font-size:4.1cqw;margin-bottom:1.8cqw}
+#releases h2{font-size:3.8cqw;margin-bottom:1.2cqw}
 #releases dl,#releases dd{margin:0}
 #releases dl>div{
   display:grid;grid-template-columns:36% 1fr;align-items:center;
@@ -147,7 +147,7 @@ p{font-size:2.9cqw;line-height:1.65;word-break:keep-all;margin-top:1cqw}
  #controls{font-size:3.4cqw}
  #player{grid-template-rows:1fr 17%}
  #releases{font-size:3.45cqw;padding:0 4%}
- #releases dl>div{padding:1.3cqw 0}
+ #releases dl>div{padding:1.05cqw 0}
  #tech{font-size:3.3cqw}h2{font-size:5cqw}p{font-size:3.55cqw;line-height:1.4}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

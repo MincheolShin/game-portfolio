@@ -8,8 +8,8 @@
 
 | 게임 | 제작 및 출시 | 소개 |
 | --- | --- | --- |
-| Triaeon | 2026년 11월 개발 시작 · 원스토어 출시 · Google Play 테스트 중 | 세 진영 중 하나를 골라 유닛을 배치하는 오토배틀 전략 게임입니다. [원스토어](https://onestore.co.kr/v2/ko-kr/app/0001014196) |
-| Night Flak | 2026년 11월 개발 시작 · PC 출시 준비 중 | 작은 섬 도시를 키우고 방공망을 구축해 공격을 버티는 전략 게임입니다. [트레일러](https://www.youtube.com/watch?v=xWelUemXEOc) |
+| Triaeon | 2026년 11월 개발 시작 · 원스토어 출시 대기 · Google Play 테스트 중 | 세 진영 중 하나를 골라 유닛을 배치하는 오토배틀 전략 게임입니다. [브라우저 테스트판 플레이](https://triaeon.pages.dev/) |
+| Night Flak | 2026년 11월 개발 시작 · Steam · STOVE 출시 준비 중 | 작은 섬 도시를 키우고 방공망을 구축해 공격을 버티는 전략 게임입니다. [브라우저 데모 플레이](https://airdefense-demo.pages.dev/) · [트레일러](https://www.youtube.com/watch?v=xWelUemXEOc) |
 | 전투기 키우기 | 2026년 12월부터 개발 중 | |
 
 ## 담당 작업과 AI 활용
